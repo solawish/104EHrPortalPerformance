@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>104考評績效查詢工具</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>104考評績效查詢工具</h1>
+    
+    <div class="section">
+      <div class="param-row">
+        <label for="param-StartPlanID">StartPlanID：</label>
+        <input type="text" id="param-StartPlanID" class="param-input" placeholder="無">
+        <select id="select-StartPlanID" class="param-select">
+          <option value="">-- 選擇歷史值 --</option>
+        </select>
+        <div class="step-buttons">
+          <button id="inc-StartPlanID" class="step-btn">+1</button>
+          <button id="dec-StartPlanID" class="step-btn">-1</button>
+        </div>
+      </div>
+      <div class="param-row">
+        <label for="param-StartPlanTimesID">StartPlanTimesID：</label>
+        <input type="text" id="param-StartPlanTimesID" class="param-input" placeholder="無">
+        <select id="select-StartPlanTimesID" class="param-select">
+          <option value="">-- 選擇歷史值 --</option>
+        </select>
+        <div class="step-buttons">
+          <button id="inc-StartPlanTimesID" class="step-btn">+1</button>
+          <button id="dec-StartPlanTimesID" class="step-btn">-1</button>
+        </div>
+      </div>
+      <div class="param-row">
+        <label for="param-StartFormID">StartFormID：</label>
+        <input type="text" id="param-StartFormID" class="param-input" placeholder="無">
+        <select id="select-StartFormID" class="param-select">
+          <option value="">-- 選擇歷史值 --</option>
+        </select>
+        <div class="step-buttons">
+          <button id="inc-StartFormID" class="step-btn">+1</button>
+          <button id="dec-StartFormID" class="step-btn">-1</button>
+        </div>
+      </div>
+      <div class="param-row">
+        <label for="param-EmplpyeePlanStepID">EmplpyeePlanStepID：</label>
+        <input type="text" id="param-EmplpyeePlanStepID" class="param-input" placeholder="無">
+        <select id="select-EmplpyeePlanStepID" class="param-select">
+          <option value="">-- 選擇歷史值 --</option>
+        </select>
+        <div class="step-buttons">
+          <button id="inc-EmplpyeePlanStepID" class="step-btn">+1</button>
+          <button id="dec-EmplpyeePlanStepID" class="step-btn">-1</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div id="personnel-info">
+        <strong>考評人員：</strong>
+        <div id="personnel-display">載入中...</div>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button id="update-btn" class="btn btn-primary">確定更新</button>
+      <button id="refresh-btn" class="btn btn-secondary">重新載入參數</button>
+    </div>
+    <div class="button-group" style="margin-top: 10px;">
+      <button id="save-btn" class="btn btn-primary" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">匯出所有人員資訊為 JSON</button>
+      <button id="import-btn" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">匯入 JSON 檔案</button>
+      <input type="file" id="import-file-input" accept=".json" style="display: none;">
+    </div>
+    <div class="button-group" style="margin-top: 10px;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+        <label for="auto-max-count-input" style="white-space: nowrap;">次數上限：</label>
+        <input type="number" id="auto-max-count-input" class="param-input" value="500" min="1" style="width: 100px;">
+      </div>
+      <button id="start-auto-increment-btn" class="btn btn-primary" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">啟動自動遞增</button>
+      <button id="start-auto-decrement-btn" class="btn btn-primary" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">啟動自動遞減</button>
+      <button id="stop-auto-btn" class="btn btn-secondary" style="display: none;">停止自動增減</button>
+    </div>
+    <div class="button-group" style="margin-top: 10px;">
+      <button id="goto-assessment-btn" class="btn btn-primary">前往考核資訊頁面</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

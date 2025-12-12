@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "104考評績效查詢工具",
+  "version": "1.0.0",
+  "description": "104考評績效查詢工具 - 讀取並更新網址列參數，重新導航並讀取頁面標題",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "downloads",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
+
